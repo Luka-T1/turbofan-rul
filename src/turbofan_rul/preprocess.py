@@ -28,16 +28,15 @@ def compute_rul(cycles: np.ndarray) -> np.ndarray:
     return cycles.max() - cycles
 
 
-def select_sensor_columns(train: np.ndarray, rel_std_threshold: float = 1e-3) -> list[int]:
-    """Indices (into the 21 sensors) of channels that actually vary in the training data.
+def select_sensor_columns(train: np.ndarray, min_std: float = 1e-8) -> list[int]:
+    """Indices (into the 21 sensors) of channels that vary in the training data.
 
-    A sensor is dropped when its standard deviation relative to its mean magnitude is
-    below ``rel_std_threshold`` (constant or quantisation-only channels).
+    Constant channels carry no information and would divide by zero when standardised, so
+    anything with a standard deviation below ``min_std`` is dropped. On FD001 this removes
+    six sensors (1, 5, 10, 16, 18, 19) and keeps 15.
     """
     sensors = train[:, _SENSOR_START : _SENSOR_START + N_SENSORS]
-    std = sensors.std(axis=0)
-    scale = np.abs(sensors.mean(axis=0)) + 1e-12
-    keep = np.flatnonzero(std / scale > rel_std_threshold)
+    keep = np.flatnonzero(sensors.std(axis=0) > min_std)
     return [int(i) for i in keep]
 
 
