@@ -1,0 +1,21 @@
+{
+  "data_source": "real C-MAPSS FD001",
+  "synthetic": false,
+  "n_test_units": 100,
+  "window": 30,
+  "rul_cap": 125,
+  "metrics": {
+    "linear": {
+      "rmse": 18.104004247448437,
+      "nasa_score": 627.9470126435092
+    },
+    "gbr": {
+      "rmse": 16.69401958464878,
+      "nasa_score": 433.0019270252572
+    },
+    "cnn": {
+      "rmse": 15.82610033128837,
+      "nasa_score": 381.18111360016474
+    }
+  }
+}
