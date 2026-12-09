@@ -34,7 +34,9 @@ def plot_predictions(run_dir: str | Path, out_path: str | Path | None = None) ->
         ax.plot([0, lim], [0, lim], color="#484f58", lw=1, ls="--", label="ideal")
         ax.scatter(y_true, table[:, j], s=22, alpha=0.8, color=_COLORS.get(name, "#2f81f7"))
         m = meta["metrics"][name]
-        ax.set_title(f"{_LABELS.get(name, name)}\nRMSE {m['rmse']:.1f}  score {m['nasa_score']:.0f}")
+        ax.set_title(
+            f"{_LABELS.get(name, name)}\nRMSE {m['rmse']:.1f}  score {m['nasa_score']:.0f}"
+        )
         ax.set_xlabel("true RUL (cycles)")
         ax.set_xlim(0, lim)
         ax.set_ylim(0, lim)
